@@ -50,9 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     navLinks2.forEach(link => {
         const href = link.getAttribute('href');
-        if (href === currentPage || 
-            (currentPage === '' && href === 'index.html') ||
-            (currentPage === 'index.html' && href === 'index.html')) {
+        if (href === currentPage) {
             link.classList.add('active');
         }
     });
@@ -84,7 +82,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const formData = new FormData(this);
             const name = formData.get('name');
             const email = formData.get('email');
-            const phone = formData.get('phone');
             const message = formData.get('message');
 
             // Basic validation
@@ -157,29 +154,4 @@ document.addEventListener('DOMContentLoaded', function() {
             hero.style.transform = `translateY(${rate}px)`;
         });
     }
-
-    // Service cards hover effect
-    const serviceCards = document.querySelectorAll('.service-card');
-    serviceCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-5px) scale(1.02)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
-    });
 });
-
-// Utility functions
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-function formatPhoneNumber(phone) {
-    // Format UK phone numbers nicely
-    return phone.replace(/(\d{4})(\s)(\d{4})(\s)(\d{3})/, '$1$2$3$4$5');
-}
